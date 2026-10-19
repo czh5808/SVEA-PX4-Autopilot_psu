@@ -1,0 +1,5 @@
+menuconfig DRIVERS_HYGROMETER_SCD4X
+	bool "SCD4x CO2, temperature and humidity sensor"
+	default n
+	---help---
+		Enable support for the Sensirion SCD40/SCD41 CO2, temperature and humidity sensor

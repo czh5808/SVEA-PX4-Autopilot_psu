@@ -1,0 +1,10 @@
+module_name: scd4x
+parameters:
+- group: Sensors
+  definitions:
+    SENS_EN_SCD4X:
+      description:
+        short: Enable SCD4x CO2 sensor (external I2C)
+      type: boolean
+      default: 0
+      reboot_required: true

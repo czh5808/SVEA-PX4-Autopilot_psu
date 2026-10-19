@@ -194,6 +194,7 @@ set(msg_files
 	SensorAccel.msg
 	SensorAccelFifo.msg
 	SensorBaro.msg
+	SensorCo2.msg
 	SensorCombined.msg
 	SensorCorrection.msg
 	SensorGnssRelative.msg

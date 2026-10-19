@@ -166,6 +166,12 @@ then
 	as7343 start -X
 fi
 
+# Sensirion SCD4x CO2 sensor external I2C
+if param compare -s SENS_EN_SCD4X 1
+then
+	scd4x start -X
+fi
+
 # TE MS4515 differential pressure sensor external I2C
 if param compare -s SENS_EN_MS4515 1
 then
