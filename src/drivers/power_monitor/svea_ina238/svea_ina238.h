@@ -78,8 +78,12 @@ using namespace time_literals;
 #define INA238_VSCALE                  3.125e-3f   /* 3.125 mV/LSB bus voltage */
 #define INA238_DN_MAX                  32768.0f    /* 2^15 */
 #define INA238_CONST                   819.2e6f    /* calibration constant */
-#define INA238_DEFAULT_MAX_CURRENT     164.0f      /* Amps */
+#define INA238_SHUNT_FULL_SCALE_V      0.16384f    /* ADCRANGE=0 full-scale shunt voltage, V */
+#define INA238_SHUNT_CAL_MAX           0x7FFF      /* SHUNT_CAL is 15 bits; bit 15 is reserved */
 #define INA238_DEFAULT_SHUNT           0.001f      /* Ohm */
+/* Max current = full-scale shunt voltage / shunt. Never exceeds the ADC range, and
+ * makes SHUNT_CAL = 819.2e6 * (Imax/2^15) * R = 4096 for any shunt value. */
+#define INA238_DEFAULT_MAX_CURRENT     (INA238_SHUNT_FULL_SCALE_V / INA238_DEFAULT_SHUNT)
 
 #define swap16(w) __builtin_bswap16((w))
 

@@ -46,8 +46,21 @@ SVEA_INA238::SVEA_INA238(const I2CSPIDriverConfig &config) :
 		_rshunt = static_cast<float>(config.custom2) * 1e-9f;
 	}
 
+	// Size the current range to the ADC full-scale shunt voltage (163.84 mV), not a fixed
+	// 164 A: with a 15 mOhm shunt that overflowed the 15-bit SHUNT_CAL register (61500 ->
+	// 28732 after bit 15 was dropped), making current read ~2.14x too high.
+	_max_current = INA238_SHUNT_FULL_SCALE_V / _rshunt;
 	_current_lsb = _max_current / INA238_DN_MAX;
-	_shunt_calibration = static_cast<uint16_t>(INA238_CONST * _current_lsb * _rshunt);
+
+	const float cal = INA238_CONST * _current_lsb * _rshunt;
+
+	if (cal > static_cast<float>(INA238_SHUNT_CAL_MAX)) {
+		PX4_ERR("SHUNT_CAL %.0f exceeds 15-bit register, clamping", (double)cal);
+		_shunt_calibration = INA238_SHUNT_CAL_MAX;
+
+	} else {
+		_shunt_calibration = static_cast<uint16_t>(cal + 0.5f);
+	}
 
 	I2C::_retries = 5;
 
@@ -123,6 +136,12 @@ int SVEA_INA238::init()
 		PX4_ERR("failed to write shunt cal (bus=%u addr=0x%02x cal=%u)", get_device_bus(), get_device_address(),
 			(unsigned)_shunt_calibration);
 		return PX4_ERROR;
+	}
+
+	uint16_t cal_readback = 0;
+
+	if (read_reg(INA238_REG_SHUNT_CAL, cal_readback) == PX4_OK && cal_readback != _shunt_calibration) {
+		PX4_WARN("SHUNT_CAL readback 0x%04x != written 0x%04x", (unsigned)cal_readback, (unsigned)_shunt_calibration);
 	}
 
 	if (write_reg(INA238_REG_CONFIG, INA238_ADCRANGE_HIGH) != PX4_OK) {
