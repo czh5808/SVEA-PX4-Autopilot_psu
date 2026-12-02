@@ -21,8 +21,9 @@ svea_ina226 -I -b 2 -a 0x4F -r 0.005 -q start
 svea_ina3221 -I -b 2 -a 0x41 -x 0.016 -y 0.001 -z 0.016 -q start
 svea_ina3221 -I -b 2 -a 0x40 -r 0.016 -q start
 
-# AS7343 spectral sensor
+# AS7343 spectral sensors (sensor_spectral instance 0 = 0x39, instance 1 = 0x59)
 as7343 -I -b 2 -a 0x39 -q start
+as7343 -I -b 2 -a 0x59 -q start
 
 # SCD41 CO2 / temperature / humidity sensor (fixed I2C address 0x62).
 scd4x -I -b 2 -a 0x62 -q start
@@ -40,4 +41,4 @@ svea_power_gate start
 # Keep 12V buck enabled after startup; delay to allow BQ precharge phase to settle.
 sh -c "sleep 5; gpio write /dev/gpio13 1" &
 
-echo "board sensors mode: auto BQ769x2 + LSM6DSOX + PCAL6524 + INA226(0x4E,0x4F) + INA3221(0x40,0x41) + PCA9685(0x61) + AS7343(0x39) + SCD41(0x62)"
+echo "board sensors mode: auto BQ769x2 + LSM6DSOX + PCAL6524 + INA226(0x4E,0x4F) + INA3221(0x40,0x41) + PCA9685(0x61) + AS7343(0x39,0x59) + SCD41(0x62)"

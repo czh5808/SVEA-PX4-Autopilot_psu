@@ -34,8 +34,9 @@ mavlink uorb_tunnel add -t power_monitor -i 4 -r 4 -f
 mavlink uorb_tunnel add -t power_monitor -i 5 -r 4 -f
 mavlink uorb_tunnel add -t power_monitor -i 6 -r 4 -f
 mavlink uorb_tunnel add -t power_monitor -i 7 -r 4 -f
-# as7343 spectral sensor
+# as7343 spectral sensors (0: 0x39, 1: 0x59)
 mavlink uorb_tunnel add -t sensor_spectral -i 0 -r 4 -f
+mavlink uorb_tunnel add -t sensor_spectral -i 1 -r 4 -f
 # scd41 CO2 / temperature / humidity sensor
 mavlink uorb_tunnel add -t sensor_co2 -i 0 -r 4 -f
 
